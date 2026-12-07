@@ -1,0 +1,39 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Runtime logs / bot status (may contain account IDs)
+logs/**
+!logs/.gitkeep
+
+# Regenerable SQLite DB (rebuild via download scripts)
+data/processed/*.db
+!data/processed/.gitkeep
+
+# Oversized / regenerable model binaries (meta JSON stays tracked)
+models/scalp_best_model.joblib
+models/random_forest_*.joblib
+models/mt5_rl_state.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

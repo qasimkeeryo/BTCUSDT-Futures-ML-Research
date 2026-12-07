@@ -1,0 +1,6 @@
+{
+  "best_key": "xgboost_B",
+  "long_threshold": 0.65,
+  "short_threshold": 0.35,
+  "regime_k": 2
+}

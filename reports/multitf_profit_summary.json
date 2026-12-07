@@ -1,0 +1,704 @@
+{
+  "initial_capital_usd": 100.0,
+  "fees": 0.0,
+  "slippage": 0.0,
+  "timeframes": [
+    {
+      "interval": "1m",
+      "ok": true,
+      "initial_capital_usd": 100.0,
+      "fees": 0.0,
+      "slippage": 0.0,
+      "n_candles": 86399,
+      "splits": {
+        "train": 60461,
+        "val": 12956,
+        "test": 12957
+      },
+      "profit_config": {
+        "name": "ict_bos",
+        "family": "ict",
+        "params": {
+          "mode": "bos",
+          "avoid_macro": true,
+          "hour_filter": "all",
+          "side_mode": "both"
+        },
+        "broker": {
+          "fee_rate": 0.0,
+          "slippage": 0.0,
+          "max_hold_bars": 3,
+          "use_tp_sl": true,
+          "tp_atr_mult": 0.55,
+          "sl_atr_mult": 0.3,
+          "trail_atr_mult": 0.2,
+          "allow_flip": true,
+          "conservative_path": true,
+          "initial_capital_usd": 100.0
+        }
+      },
+      "validation": {
+        "n_orders": 2616,
+        "n_trades": 2616,
+        "wins": 1106,
+        "losses": 1510,
+        "win_rate": 0.422782874617737,
+        "net_return": 0.5141181039175569,
+        "net_profit_usd": 51.411810391755694,
+        "mean_trade_usd": 0.01965283271856098,
+        "profit_factor": 2.2987704100772506,
+        "max_drawdown": -0.005114406680014394,
+        "final_equity_usd": 151.4118103917557,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "ict_bos",
+          "family": "ict",
+          "params": {
+            "mode": "bos",
+            "avoid_macro": true,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 3,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.55,
+            "sl_atr_mult": 0.3,
+            "trail_atr_mult": 0.2,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 51.411810391755694
+      },
+      "test": {
+        "n_orders": 2514,
+        "n_trades": 2514,
+        "wins": 1009,
+        "losses": 1505,
+        "win_rate": 0.4013524264120923,
+        "net_return": 0.4580335390427197,
+        "net_profit_usd": 45.80335390427197,
+        "mean_trade_usd": 0.018219313406631566,
+        "profit_factor": 2.0474251850555354,
+        "max_drawdown": -0.009252979230028546,
+        "final_equity_usd": 145.80335390427197,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "ict_bos",
+          "family": "ict",
+          "params": {
+            "mode": "bos",
+            "avoid_macro": true,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 3,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.55,
+            "sl_atr_mult": 0.3,
+            "trail_atr_mult": 0.2,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 45.80335390427197
+      },
+      "winning_orders": 188
+    },
+    {
+      "interval": "5m",
+      "ok": true,
+      "initial_capital_usd": 100.0,
+      "fees": 0.0,
+      "slippage": 0.0,
+      "n_candles": 34559,
+      "splits": {
+        "train": 24173,
+        "val": 5180,
+        "test": 5181
+      },
+      "profit_config": {
+        "name": "climb_rand_ml_36_11",
+        "family": "ml",
+        "params": {
+          "long_th": 0.5218510556539693,
+          "short_th": 0.4781489443460307,
+          "min_edge": 0.03492829418717054,
+          "avoid_macro": false,
+          "macro_max": 1.3867157241664567,
+          "hour_filter": "all",
+          "side_mode": "both"
+        },
+        "broker": {
+          "fee_rate": 0.0,
+          "slippage": 0.0,
+          "max_hold_bars": 2,
+          "use_tp_sl": true,
+          "tp_atr_mult": 0.30265660320052046,
+          "sl_atr_mult": 0.20088096742374242,
+          "trail_atr_mult": 0.15,
+          "allow_flip": true,
+          "conservative_path": true,
+          "initial_capital_usd": 100.0
+        }
+      },
+      "validation": {
+        "n_orders": 1488,
+        "n_trades": 1488,
+        "wins": 693,
+        "losses": 795,
+        "win_rate": 0.4657258064516129,
+        "net_return": 0.3712145098302815,
+        "net_profit_usd": 37.121450983028154,
+        "mean_trade_usd": 0.02494721168214276,
+        "profit_factor": 2.826818383074152,
+        "max_drawdown": -0.007202499052438083,
+        "final_equity_usd": 137.12145098302815,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "climb_rand_ml_36_11",
+          "family": "ml",
+          "params": {
+            "long_th": 0.5218510556539693,
+            "short_th": 0.4781489443460307,
+            "min_edge": 0.03492829418717054,
+            "avoid_macro": false,
+            "macro_max": 1.3867157241664567,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 2,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.30265660320052046,
+            "sl_atr_mult": 0.20088096742374242,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 37.121450983028154
+      },
+      "test": {
+        "n_orders": 1354,
+        "n_trades": 1354,
+        "wins": 605,
+        "losses": 749,
+        "win_rate": 0.4468242245199409,
+        "net_return": 0.5307050824262098,
+        "net_profit_usd": 53.070508242620974,
+        "mean_trade_usd": 0.039195353207253134,
+        "profit_factor": 2.6873356189508515,
+        "max_drawdown": -0.006285555430804668,
+        "final_equity_usd": 153.07050824262097,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "climb_rand_ml_36_11",
+          "family": "ml",
+          "params": {
+            "long_th": 0.5218510556539693,
+            "short_th": 0.4781489443460307,
+            "min_edge": 0.03492829418717054,
+            "avoid_macro": false,
+            "macro_max": 1.3867157241664567,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 2,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.30265660320052046,
+            "sl_atr_mult": 0.20088096742374242,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 53.070508242620974
+      },
+      "winning_orders": 218
+    },
+    {
+      "interval": "15m",
+      "ok": true,
+      "initial_capital_usd": 100.0,
+      "fees": 0.0,
+      "slippage": 0.0,
+      "n_candles": 35039,
+      "splits": {
+        "train": 24509,
+        "val": 5252,
+        "test": 5253
+      },
+      "profit_config": {
+        "name": "rand_momentum_17",
+        "family": "momentum",
+        "params": {
+          "lookback": 1,
+          "thresh": 0.0010970753898791015,
+          "avoid_macro": true,
+          "hour_filter": "all",
+          "side_mode": "both"
+        },
+        "broker": {
+          "fee_rate": 0.0,
+          "slippage": 0.0,
+          "max_hold_bars": 4,
+          "use_tp_sl": true,
+          "tp_atr_mult": 0.4314236667830319,
+          "sl_atr_mult": 0.19335725665981407,
+          "trail_atr_mult": 0.15,
+          "allow_flip": true,
+          "conservative_path": true,
+          "initial_capital_usd": 100.0
+        }
+      },
+      "validation": {
+        "n_orders": 1414,
+        "n_trades": 1414,
+        "wins": 542,
+        "losses": 872,
+        "win_rate": 0.38330975954738333,
+        "net_return": 0.5857416211952833,
+        "net_profit_usd": 58.574162119528324,
+        "mean_trade_usd": 0.04142444280023223,
+        "profit_factor": 2.2201649558476726,
+        "max_drawdown": -0.0109547778377862,
+        "final_equity_usd": 158.57416211952832,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "rand_momentum_17",
+          "family": "momentum",
+          "params": {
+            "lookback": 1,
+            "thresh": 0.0010970753898791015,
+            "avoid_macro": true,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 4,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.4314236667830319,
+            "sl_atr_mult": 0.19335725665981407,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 58.574162119528324
+      },
+      "test": {
+        "n_orders": 1584,
+        "n_trades": 1584,
+        "wins": 609,
+        "losses": 975,
+        "win_rate": 0.38446969696969696,
+        "net_return": 0.8736841678366871,
+        "net_profit_usd": 87.36841678366872,
+        "mean_trade_usd": 0.05515682877756873,
+        "profit_factor": 2.1218649093781945,
+        "max_drawdown": -0.013794272433132027,
+        "final_equity_usd": 187.36841678366872,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "rand_momentum_17",
+          "family": "momentum",
+          "params": {
+            "lookback": 1,
+            "thresh": 0.0010970753898791015,
+            "avoid_macro": true,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 4,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.4314236667830319,
+            "sl_atr_mult": 0.19335725665981407,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 87.36841678366872
+      },
+      "winning_orders": 211
+    },
+    {
+      "interval": "30m",
+      "ok": true,
+      "initial_capital_usd": 100.0,
+      "fees": 0.0,
+      "slippage": 0.0,
+      "n_candles": 26303,
+      "splits": {
+        "train": 18394,
+        "val": 3942,
+        "test": 3942
+      },
+      "profit_config": {
+        "name": "rand_momentum_17",
+        "family": "momentum",
+        "params": {
+          "lookback": 1,
+          "thresh": 0.0010970753898791015,
+          "avoid_macro": true,
+          "hour_filter": "all",
+          "side_mode": "both"
+        },
+        "broker": {
+          "fee_rate": 0.0,
+          "slippage": 0.0,
+          "max_hold_bars": 4,
+          "use_tp_sl": true,
+          "tp_atr_mult": 0.4314236667830319,
+          "sl_atr_mult": 0.19335725665981407,
+          "trail_atr_mult": 0.15,
+          "allow_flip": true,
+          "conservative_path": true,
+          "initial_capital_usd": 100.0
+        }
+      },
+      "validation": {
+        "n_orders": 1265,
+        "n_trades": 1265,
+        "wins": 484,
+        "losses": 781,
+        "win_rate": 0.3826086956521739,
+        "net_return": 0.740337962124868,
+        "net_profit_usd": 74.0337962124868,
+        "mean_trade_usd": 0.058524740088922604,
+        "profit_factor": 2.236968949061918,
+        "max_drawdown": -0.010907469758914656,
+        "final_equity_usd": 174.0337962124868,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "rand_momentum_17",
+          "family": "momentum",
+          "params": {
+            "lookback": 1,
+            "thresh": 0.0010970753898791015,
+            "avoid_macro": true,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 4,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.4314236667830319,
+            "sl_atr_mult": 0.19335725665981407,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 74.0337962124868
+      },
+      "test": {
+        "n_orders": 1364,
+        "n_trades": 1364,
+        "wins": 514,
+        "losses": 850,
+        "win_rate": 0.37683284457478006,
+        "net_return": 1.0319553461053412,
+        "net_profit_usd": 103.19553461053414,
+        "mean_trade_usd": 0.07565655030097818,
+        "profit_factor": 2.207006757381352,
+        "max_drawdown": -0.02235767157368329,
+        "final_equity_usd": 203.19553461053414,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "rand_momentum_17",
+          "family": "momentum",
+          "params": {
+            "lookback": 1,
+            "thresh": 0.0010970753898791015,
+            "avoid_macro": true,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 4,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.4314236667830319,
+            "sl_atr_mult": 0.19335725665981407,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 103.19553461053414
+      },
+      "winning_orders": 196
+    },
+    {
+      "interval": "1h",
+      "ok": true,
+      "initial_capital_usd": 100.0,
+      "fees": 0.0,
+      "slippage": 0.0,
+      "n_candles": 60710,
+      "splits": {
+        "train": 42479,
+        "val": 9103,
+        "test": 9103
+      },
+      "profit_config": {
+        "name": "climb_ml_0.55_2h_tp1_all_both_82",
+        "family": "ml",
+        "params": {
+          "long_th": 0.5172907350308429,
+          "short_th": 0.4827092649691571,
+          "min_edge": 0.025000000000000022,
+          "avoid_macro": true,
+          "macro_max": 1.2,
+          "hour_filter": "all",
+          "side_mode": "both"
+        },
+        "broker": {
+          "fee_rate": 0.0,
+          "slippage": 0.0,
+          "max_hold_bars": 1,
+          "use_tp_sl": true,
+          "tp_atr_mult": 0.4618474305772975,
+          "sl_atr_mult": 0.2774965365032022,
+          "trail_atr_mult": 0.15,
+          "allow_flip": true,
+          "conservative_path": true,
+          "initial_capital_usd": 100.0
+        }
+      },
+      "validation": {
+        "n_orders": 3413,
+        "n_trades": 3413,
+        "wins": 1491,
+        "losses": 1922,
+        "win_rate": 0.4368590682683856,
+        "net_return": 11.07781511154148,
+        "net_profit_usd": 1107.781511154148,
+        "mean_trade_usd": 0.32457706157461147,
+        "profit_factor": 2.4998495837972547,
+        "max_drawdown": -0.0166617369955403,
+        "final_equity_usd": 1207.781511154148,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "climb_ml_0.55_2h_tp1_all_both_82",
+          "family": "ml",
+          "params": {
+            "long_th": 0.5172907350308429,
+            "short_th": 0.4827092649691571,
+            "min_edge": 0.025000000000000022,
+            "avoid_macro": true,
+            "macro_max": 1.2,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 1,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.4618474305772975,
+            "sl_atr_mult": 0.2774965365032022,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 1107.781511154148
+      },
+      "test": {
+        "n_orders": 3343,
+        "n_trades": 3343,
+        "wins": 1459,
+        "losses": 1884,
+        "win_rate": 0.4364343404128029,
+        "net_return": 7.629885538914145,
+        "net_profit_usd": 762.9885538914145,
+        "mean_trade_usd": 0.22823468557924476,
+        "profit_factor": 2.330606740876533,
+        "max_drawdown": -0.018363996951918593,
+        "final_equity_usd": 862.9885538914145,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "climb_ml_0.55_2h_tp1_all_both_82",
+          "family": "ml",
+          "params": {
+            "long_th": 0.5172907350308429,
+            "short_th": 0.4827092649691571,
+            "min_edge": 0.025000000000000022,
+            "avoid_macro": true,
+            "macro_max": 1.2,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 1,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.4618474305772975,
+            "sl_atr_mult": 0.2774965365032022,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 762.9885538914145
+      },
+      "winning_orders": 222
+    },
+    {
+      "interval": "4h",
+      "ok": true,
+      "initial_capital_usd": 100.0,
+      "fees": 0.0,
+      "slippage": 0.0,
+      "n_candles": 15177,
+      "splits": {
+        "train": 10606,
+        "val": 2273,
+        "test": 2273
+      },
+      "profit_config": {
+        "name": "climb_rand_ml_36_2",
+        "family": "ml",
+        "params": {
+          "long_th": 0.52317314584705,
+          "short_th": 0.47682685415295,
+          "min_edge": 0.03492829418717054,
+          "avoid_macro": false,
+          "macro_max": 1.3867157241664567,
+          "hour_filter": "all",
+          "side_mode": "both"
+        },
+        "broker": {
+          "fee_rate": 0.0,
+          "slippage": 0.0,
+          "max_hold_bars": 2,
+          "use_tp_sl": true,
+          "tp_atr_mult": 0.3693782093056325,
+          "sl_atr_mult": 0.18796541277696682,
+          "trail_atr_mult": 0.15,
+          "allow_flip": true,
+          "conservative_path": true,
+          "initial_capital_usd": 100.0
+        }
+      },
+      "validation": {
+        "n_orders": 809,
+        "n_trades": 809,
+        "wins": 365,
+        "losses": 444,
+        "win_rate": 0.4511742892459827,
+        "net_return": 3.1988908496522654,
+        "net_profit_usd": 319.8890849652266,
+        "mean_trade_usd": 0.39541296040201024,
+        "profit_factor": 2.769421274563645,
+        "max_drawdown": -0.025764944424369607,
+        "final_equity_usd": 419.8890849652266,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "climb_rand_ml_36_2",
+          "family": "ml",
+          "params": {
+            "long_th": 0.52317314584705,
+            "short_th": 0.47682685415295,
+            "min_edge": 0.03492829418717054,
+            "avoid_macro": false,
+            "macro_max": 1.3867157241664567,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 2,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.3693782093056325,
+            "sl_atr_mult": 0.18796541277696682,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 319.8890849652266
+      },
+      "test": {
+        "n_orders": 806,
+        "n_trades": 806,
+        "wins": 321,
+        "losses": 485,
+        "win_rate": 0.39826302729528534,
+        "net_return": 1.213813172244913,
+        "net_profit_usd": 121.38131722449128,
+        "mean_trade_usd": 0.15059716777232116,
+        "profit_factor": 1.9758449621128085,
+        "max_drawdown": -0.03701880378513989,
+        "final_equity_usd": 221.38131722449128,
+        "initial_capital_usd": 100.0,
+        "config": {
+          "name": "climb_rand_ml_36_2",
+          "family": "ml",
+          "params": {
+            "long_th": 0.52317314584705,
+            "short_th": 0.47682685415295,
+            "min_edge": 0.03492829418717054,
+            "avoid_macro": false,
+            "macro_max": 1.3867157241664567,
+            "hour_filter": "all",
+            "side_mode": "both"
+          },
+          "broker": {
+            "fee_rate": 0.0,
+            "slippage": 0.0,
+            "max_hold_bars": 2,
+            "use_tp_sl": true,
+            "tp_atr_mult": 0.3693782093056325,
+            "sl_atr_mult": 0.18796541277696682,
+            "trail_atr_mult": 0.15,
+            "allow_flip": true,
+            "conservative_path": true,
+            "initial_capital_usd": 100.0
+          }
+        },
+        "score": 121.38131722449128
+      },
+      "winning_orders": 201
+    }
+  ],
+  "best_timeframe": "1h",
+  "best_test_profit_usd": 762.9885538914145,
+  "best_final_equity_usd": 862.9885538914145,
+  "disclaimer": "Paper trading only. Gross P&L (no fees). Not financial advice."
+}

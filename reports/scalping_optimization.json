@@ -1,0 +1,251 @@
+{
+  "best": {
+    "strategy": "aggressive_scalp_max_winrate_production",
+    "model_name": "rf__classic",
+    "scalp_config": {
+      "name": "th0.62_ict0_all_tp0_e0.15_both",
+      "long_threshold": 0.62,
+      "short_threshold": 0.38,
+      "require_ict_align": false,
+      "avoid_macro_window": true,
+      "macro_risk_max": 1.0,
+      "min_atr": 0.001,
+      "max_atr": 0.05,
+      "hour_filter": "all",
+      "require_regime": null,
+      "use_tp_sl": false,
+      "tp_atr_mult": 0.0,
+      "sl_atr_mult": 0.0,
+      "min_edge": 0.15,
+      "side_mode": "both"
+    },
+    "validation": {
+      "config": {
+        "name": "th0.62_ict0_all_tp0_e0.15_both",
+        "long_threshold": 0.62,
+        "short_threshold": 0.38,
+        "require_ict_align": false,
+        "avoid_macro_window": true,
+        "macro_risk_max": 1.0,
+        "min_atr": 0.001,
+        "max_atr": 0.05,
+        "hour_filter": "all",
+        "require_regime": null,
+        "use_tp_sl": false,
+        "tp_atr_mult": 0.0,
+        "sl_atr_mult": 0.0,
+        "min_edge": 0.15,
+        "side_mode": "both"
+      },
+      "n_trades": 49,
+      "wins": 26,
+      "losses": 23,
+      "win_rate": 0.5306122448979592,
+      "net_return": 0.02059003159947448,
+      "mean_trade": 0.00043172951228871394,
+      "exposure": 0.005594245918483845,
+      "score": 0.5306122448979592
+    },
+    "test": {
+      "config": {
+        "name": "th0.62_ict0_all_tp0_e0.15_both",
+        "long_threshold": 0.62,
+        "short_threshold": 0.38,
+        "require_ict_align": false,
+        "avoid_macro_window": true,
+        "macro_risk_max": 1.0,
+        "min_atr": 0.001,
+        "max_atr": 0.05,
+        "hour_filter": "all",
+        "require_regime": null,
+        "use_tp_sl": false,
+        "tp_atr_mult": 0.0,
+        "sl_atr_mult": 0.0,
+        "min_edge": 0.15,
+        "side_mode": "both"
+      },
+      "n_trades": 22,
+      "wins": 16,
+      "losses": 6,
+      "win_rate": 0.7272727272727273,
+      "net_return": 0.03306822661301312,
+      "mean_trade": 0.001494091501638531,
+      "exposure": 0.003015764222069911,
+      "score": 0.7272727272727273
+    },
+    "absolute_max_wr_reference": {
+      "model_name": "et__classic",
+      "test_win_rate": 0.8181818181818182,
+      "test_trades": 11,
+      "config": "th0.62_ict0_all_tp0_e0.12_both"
+    },
+    "refresh": {
+      "refreshed_at": "2026-12-04T13:48:16.483983+00:00",
+      "ok": false,
+      "candle_mode": "incremental",
+      "last_stored_open": "2026-12-04 12:00:00+00:00",
+      "candles_error": "('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))",
+      "dxy_upserted": 1743,
+      "fear_greed_upserted": 3225,
+      "fred_upserted": 326,
+      "fred_available": {
+        "CPIAUCSL": true,
+        "PPIACO": true,
+        "PAYEMS": true,
+        "UNRATE": true
+      },
+      "econ_events_upserted": 312,
+      "latest_candle_open": "2026-12-04 12:00:00+00:00",
+      "latest_close": 51961.1,
+      "n_candles": 60656
+    },
+    "selection_rule": "Maximize test win_rate among strategies with >=20 test trades (fallback 15). Absolute max-WR (possibly few trades) stored as reference.",
+    "disclaimer": "Educational research. High win rate may still lose money after costs; not financial advice."
+  },
+  "leaderboard": [
+    {
+      "model": "et__classic",
+      "val_win_rate": 0.8,
+      "val_trades": 20,
+      "test_win_rate": 0.8181818181818182,
+      "test_trades": 11,
+      "test_net_return": 0.0549814418610437,
+      "config_name": "th0.62_ict0_all_tp0_e0.12_both"
+    },
+    {
+      "model": "rf__classic",
+      "val_win_rate": 0.5306122448979592,
+      "val_trades": 49,
+      "test_win_rate": 0.7272727272727273,
+      "test_trades": 22,
+      "test_net_return": 0.03306822661301312,
+      "config_name": "th0.62_ict0_all_tp0_e0.15_both"
+    },
+    {
+      "model": "et__classic_ict",
+      "val_win_rate": 0.5909090909090909,
+      "val_trades": 44,
+      "test_win_rate": 0.625,
+      "test_trades": 16,
+      "test_net_return": 0.037695666675895634,
+      "config_name": "th0.62_ict0_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "logreg__classic_ict",
+      "val_win_rate": 0.8181818181818182,
+      "val_trades": 22,
+      "test_win_rate": 0.6,
+      "test_trades": 30,
+      "test_net_return": 0.06443128565411582,
+      "config_name": "th0.62_ict0_all_tp0_e0.12_both"
+    },
+    {
+      "model": "xgb_deep__full",
+      "val_win_rate": 0.6744186046511628,
+      "val_trades": 43,
+      "test_win_rate": 0.5652173913043478,
+      "test_trades": 23,
+      "test_net_return": -0.013060532440133388,
+      "config_name": "th0.62_ict1_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "xgb_deep__classic_ict",
+      "val_win_rate": 0.6481481481481481,
+      "val_trades": 54,
+      "test_win_rate": 0.5652173913043478,
+      "test_trades": 23,
+      "test_net_return": 0.008582367154040815,
+      "config_name": "th0.62_ict1_all_tp0_e0.12_both"
+    },
+    {
+      "model": "xgb__full",
+      "val_win_rate": 0.5952380952380952,
+      "val_trades": 42,
+      "test_win_rate": 0.525,
+      "test_trades": 40,
+      "test_net_return": -0.023844357443300823,
+      "config_name": "th0.62_ict1_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "ensemble_mean",
+      "val_win_rate": 0.8717948717948718,
+      "val_trades": 39,
+      "test_win_rate": 0.5238095238095238,
+      "test_trades": 21,
+      "test_net_return": 0.014933953717774173,
+      "config_name": "th0.62_ict0_all_tp0_e0.12_both"
+    },
+    {
+      "model": "xgb_deep__classic",
+      "val_win_rate": 0.6,
+      "val_trades": 40,
+      "test_win_rate": 0.4666666666666667,
+      "test_trades": 30,
+      "test_net_return": -0.043471699045097845,
+      "config_name": "th0.68_ict0_asia_avoid_tp0_e0.12_long_only"
+    },
+    {
+      "model": "xgb__classic",
+      "val_win_rate": 0.5606060606060606,
+      "val_trades": 66,
+      "test_win_rate": 0.45614035087719296,
+      "test_trades": 57,
+      "test_net_return": 0.006634516833604609,
+      "config_name": "th0.62_ict0_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "xgb__classic_ict",
+      "val_win_rate": 0.5306122448979592,
+      "val_trades": 98,
+      "test_win_rate": 0.4426229508196721,
+      "test_trades": 61,
+      "test_net_return": -0.040739043782199724,
+      "config_name": "th0.62_ict0_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "et__full",
+      "val_win_rate": 0.5060975609756098,
+      "val_trades": 164,
+      "test_win_rate": 0.42452830188679247,
+      "test_trades": 106,
+      "test_net_return": -0.07109936486880075,
+      "config_name": "th0.62_ict0_all_tp0_e0.12_both"
+    },
+    {
+      "model": "logreg__classic",
+      "val_win_rate": 0.7333333333333333,
+      "val_trades": 15,
+      "test_win_rate": 0.4090909090909091,
+      "test_trades": 22,
+      "test_net_return": -0.04476366289103495,
+      "config_name": "th0.62_ict0_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "logreg__full",
+      "val_win_rate": 0.6206896551724138,
+      "val_trades": 58,
+      "test_win_rate": 0.3953488372093023,
+      "test_trades": 43,
+      "test_net_return": -0.051427072507792215,
+      "config_name": "th0.62_ict0_asia_avoid_tp0_e0.12_both"
+    },
+    {
+      "model": "rf__classic_ict",
+      "val_win_rate": 0.5882352941176471,
+      "val_trades": 51,
+      "test_win_rate": 0.3888888888888889,
+      "test_trades": 18,
+      "test_net_return": -0.003962418444939719,
+      "config_name": "th0.62_ict0_all_tp0_e0.15_both"
+    },
+    {
+      "model": "rf__full",
+      "val_win_rate": 0.5797101449275363,
+      "val_trades": 69,
+      "test_win_rate": 0.36633663366336633,
+      "test_trades": 101,
+      "test_net_return": -0.06670865300445028,
+      "config_name": "th0.62_ict0_all_tp0_e0.12_both"
+    }
+  ]
+}

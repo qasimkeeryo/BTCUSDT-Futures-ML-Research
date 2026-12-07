@@ -1,0 +1,112 @@
+{
+  "interval": "1m",
+  "initial_capital_usd": 100.0,
+  "fees": 0.0,
+  "slippage": 0.0,
+  "n_candles": 87604,
+  "history_start": "2026-10-05 14:43:00+00:00",
+  "history_end": "2026-12-05 10:46:00+00:00",
+  "splits": {
+    "train": 61305,
+    "val": 13137,
+    "test": 13137
+  },
+  "profit_config": {
+    "name": "ict_bos",
+    "family": "ict",
+    "params": {
+      "mode": "bos",
+      "avoid_macro": true,
+      "hour_filter": "all",
+      "side_mode": "both"
+    },
+    "broker": {
+      "fee_rate": 0.0,
+      "slippage": 0.0,
+      "max_hold_bars": 3,
+      "use_tp_sl": true,
+      "tp_atr_mult": 0.55,
+      "sl_atr_mult": 0.3,
+      "trail_atr_mult": 0.2,
+      "allow_flip": true,
+      "conservative_path": true,
+      "initial_capital_usd": 100.0
+    }
+  },
+  "validation": {
+    "n_orders": 2620,
+    "n_trades": 2620,
+    "wins": 1099,
+    "losses": 1521,
+    "win_rate": 0.41946564885496185,
+    "net_return": 0.5254103412013313,
+    "net_profit_usd": 52.54103412013313,
+    "mean_trade_usd": 0.020053829816844733,
+    "profit_factor": 2.2803007182207806,
+    "max_drawdown": -0.00511440668001395,
+    "final_equity_usd": 152.54103412013313,
+    "initial_capital_usd": 100.0,
+    "config": {
+      "name": "ict_bos",
+      "family": "ict",
+      "params": {
+        "mode": "bos",
+        "avoid_macro": true,
+        "hour_filter": "all",
+        "side_mode": "both"
+      },
+      "broker": {
+        "fee_rate": 0.0,
+        "slippage": 0.0,
+        "max_hold_bars": 3,
+        "use_tp_sl": true,
+        "tp_atr_mult": 0.55,
+        "sl_atr_mult": 0.3,
+        "trail_atr_mult": 0.2,
+        "allow_flip": true,
+        "conservative_path": true,
+        "initial_capital_usd": 100.0
+      }
+    },
+    "score": 52.54103412013313
+  },
+  "test": {
+    "n_orders": 2548,
+    "n_trades": 2548,
+    "wins": 1038,
+    "losses": 1510,
+    "win_rate": 0.4073783359497645,
+    "net_return": 0.6578532099776644,
+    "net_profit_usd": 65.78532099776643,
+    "mean_trade_usd": 0.025818414834288223,
+    "profit_factor": 2.2103011075996686,
+    "max_drawdown": -0.009439960203557973,
+    "final_equity_usd": 165.78532099776643,
+    "initial_capital_usd": 100.0,
+    "config": {
+      "name": "ict_bos",
+      "family": "ict",
+      "params": {
+        "mode": "bos",
+        "avoid_macro": true,
+        "hour_filter": "all",
+        "side_mode": "both"
+      },
+      "broker": {
+        "fee_rate": 0.0,
+        "slippage": 0.0,
+        "max_hold_bars": 3,
+        "use_tp_sl": true,
+        "tp_atr_mult": 0.55,
+        "sl_atr_mult": 0.3,
+        "trail_atr_mult": 0.2,
+        "allow_flip": true,
+        "conservative_path": true,
+        "initial_capital_usd": 100.0
+      }
+    },
+    "score": 65.78532099776643
+  },
+  "search_top": [],
+  "disclaimer": "Paper search on past 1m data. Not financial advice."
+}
