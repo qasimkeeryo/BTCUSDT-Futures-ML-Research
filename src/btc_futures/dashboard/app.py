@@ -170,7 +170,7 @@ def _render_live_replay(store: CandleStore) -> None:
             value=float(LIVE_LEVERAGE),
             step=1.0,
             key="cfg_leverage",
-            help="Shared with MT5 demo (same frozen 1h rules: trail, TP/SL, max_hold=1).",
+            help="Paper sizing leverage (frozen 1h rules: trail, TP/SL, max_hold=1).",
         )
     with c3:
         interval = st.selectbox("Timeframe", list(TIMEFRAMES), index=list(TIMEFRAMES).index("1h"), key="cfg_tf")
@@ -415,115 +415,13 @@ def _render_live_replay(store: CandleStore) -> None:
         st.rerun()
 
 
-def _render_mt5_demo_bot() -> None:
-    """Start/Stop controls for the frozen 1h strategy on an MT5 DEMO account. Does not auto-start."""
-    from btc_futures.live.mt5_controller import is_running, read_status, start_bot, stop_bot
-
-    st.subheader("MT5 Demo Bot — frozen 1h paper strategy")
-    st.caption(
-        "Aligned with Live Replay: frozen 1h strategy, **100×** sizing, trailing SL, "
-        "TP/SL, `max_hold_bars=1`. After Start, waits for the **next** closed 1h candle. "
-        "**DEMO only.** Does **not** auto-start."
-    )
-    st.info(
-        "MT5 Terminal must stay open and logged into a **demo** account on this Windows PC. "
-        "Use **Start / Stop** below, or `scripts/start_mt5_bot_detached.ps1` for a detached worker. "
-        "Configure credentials in `.env` (see `.env.example`). **Never** enable real-money trading for this project."
-    )
-
-    running = is_running()
-    status = read_status()
-
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        leverage = st.selectbox(
-            "Sizing leverage",
-            options=["1", "2", "5", "10", "100", "max"],
-            index=4,  # default 100 — matches paper trading lab
-            key="mt5_lev",
-            help="Default 100× matches the paper lab. On $100 equity that sizes ~full equity×100 notional (can wipe the demo quickly).",
-        )
-    with c2:
-        poll = st.number_input("Poll seconds", min_value=5.0, max_value=120.0, value=20.0, step=5.0, key="mt5_poll")
-    with c3:
-        flatten_on_stop = st.checkbox("Close bot positions on Stop", value=False, key="mt5_flatten")
-
-    b1, b2, b3 = st.columns(3)
-    start_clicked = b1.button(
-        "Start MT5 bot",
-        type="primary",
-        width="stretch",
-        disabled=running,
-        key="mt5_start",
-    )
-    stop_clicked = b2.button(
-        "Stop MT5 bot",
-        width="stretch",
-        disabled=not running,
-        key="mt5_stop",
-    )
-    refresh_clicked = b3.button("Refresh status", width="stretch", key="mt5_refresh")
-
-    if start_clicked:
-        try:
-            st.session_state["mt5_last"] = start_bot(
-                interval="1h",
-                poll_seconds=float(poll),
-                live_demo=True,
-                leverage=str(leverage),
-            )
-            st.success(
-                title="MT5 bot started",
-                body="Demo orders enabled. Waiting for the **next** closed 1h candle before the first trade.",
-            )
-        except Exception as exc:  # noqa: BLE001
-            st.error(f"Start failed: {exc}")
-        st.rerun()
-
-    if stop_clicked:
-        try:
-            st.session_state["mt5_last"] = stop_bot(flatten=bool(flatten_on_stop))
-            st.warning(title="Stop requested", body="Worker will exit on its next poll.")
-        except Exception as exc:  # noqa: BLE001
-            st.error(f"Stop failed: {exc}")
-        st.rerun()
-
-    if refresh_clicked:
-        st.rerun()
-
-    running = is_running()
-    status = read_status()
-    st.metric("Bot status", "RUNNING" if running else "STOPPED")
-    acct = status.get("account") or {}
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Equity", f"${float(acct.get('equity') or 0):,.2f}" if acct else "—")
-    m2.metric("Balance", f"${float(acct.get('balance') or 0):,.2f}" if acct else "—")
-    m3.metric("Last signal", str(status.get("last_signal") or "—"))
-    m4.metric("Demo?", str(acct.get("is_demo") if acct else "—"))
-
-    st.write(status.get("message") or "")
-    with st.expander("Bot status JSON / connection tips", expanded=False):
-        st.json(status)
-        st.markdown(
-            """
-**Before Start**
-1. MetaTrader 5 is open and logged into your **$100 DEMO** account  
-2. Algo Trading is **enabled** in MT5  
-3. `.env` has `MT5_LOGIN`, `MT5_SERVER`, `MT5_SYMBOL` (password optional if already logged in)  
-4. Symbol is visible in Market Watch  
-
-**Safety:** refuses real-account order sends unless `MT5_ALLOW_REAL=1`.
-"""
-        )
-
-
 def main() -> None:
     load_dotenv()
     st.set_page_config(page_title="BTC Live Paper Trading", layout="wide")
     st.title("BTCUSDT — Live Paper Trading Lab")
     st.caption(
         "Educational research · Times in Pakistan Standard Time / PST (12-hr AM/PM) · "
-        "Paper replay + optional MT5 demo bot (Start required)"
+        "Paper replay only — no live broker orders"
     )
 
     store = CandleStore(DB_PATH)
@@ -534,11 +432,9 @@ def main() -> None:
             st.session_state.pop("data_refreshed", None)
             st.rerun()
 
-    tab_live, tab_mt5, tab_monitor = st.tabs(["Live Replay", "MT5 Demo Bot", "Market Monitor"])
+    tab_live, tab_monitor = st.tabs(["Live Replay", "Market Monitor"])
     with tab_live:
         _render_live_replay(store)
-    with tab_mt5:
-        _render_mt5_demo_bot()
     with tab_monitor:
         _render_monitor(store)
 

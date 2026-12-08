@@ -16,12 +16,12 @@ MARKET = "futures/um"
 TIMEFRAMES = ("1m", "5m", "15m", "30m", "1h", "4h")
 INITIAL_CAPITAL_USD = 100.0
 
-# Shared paper + MT5 demo defaults (keep Live Replay and demo bot aligned)
+# Shared Live Replay paper defaults
 LIVE_LEVERAGE = 100.0
 LIVE_MARGIN_BUDGET = 1.0  # full equity as margin, then × leverage (paper compound sizing)
 LIVE_RISK_FRACTION = 1.0
-LIVE_MIN_EQUITY_USD = 1.0  # allow recovery trades like paper (was 20 on MT5-only)
-LIVE_LIQUIDATE_ON_MARGIN = False  # paper matches demo: no soft margin wipe
+LIVE_MIN_EQUITY_USD = 1.0  # allow recovery trades on small equity
+LIVE_LIQUIDATE_ON_MARGIN = False  # no soft margin wipe; SL/trail handle exits
 
 # Practical history windows per TF (lower TFs use shorter windows for speed/size)
 TF_HISTORY_DAYS = {

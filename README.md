@@ -11,7 +11,7 @@
 
 **One-sentence thesis:** We built an end-to-end BTCUSDT research stack that honestly shows **weak raw direction skill** (~52.5%), **stronger volatility predictability** (ROC-AUC ≈ 0.84), and — under a zero-fee paper broker with **$100** capital — **auditable simulated profits** peaking on the **1-hour** timeframe at roughly **$100 → $863** on the held-out test set, while acknowledging that **realistic fees destroy that edge** (−21% cost-aware backtest).
 
-> Educational research only. **Not financial advice.** No real-money exchange orders are required to reproduce the reported results. Optional MetaTrader 5 wiring is **demo-only**.
+> Educational research only. **Not financial advice.** No real-money exchange orders are required to reproduce the reported results.
 
 ---
 
@@ -92,8 +92,7 @@ Binance Vision zips ──► validate ──► SQLite (CandleStore)
   paper broker (TP/SL/trail, compound equity)
          │
          ├──► reports/*.json + *_orders.json  (audit trail)
-         ├──► Streamlit dashboard (monitor + Live Replay)
-         └──► optional MT5 DEMO worker (same frozen 1h rules)
+         └──► Streamlit dashboard (monitor + Live Replay)
 ```
 
 | Stage | Module / script | Output |
@@ -106,7 +105,6 @@ Binance Vision zips ──► validate ──► SQLite (CandleStore)
 | Profit search | `scripts/optimize_profit.py` | gross P&L freeze |
 | Multi-TF @$100 | `scripts/run_multitf_profit.py` | `MULTITF_PROFIT_SUMMARY.md` |
 | UI | `scripts/run_dashboard.py` | Streamlit app |
-| MT5 demo | Dashboard tab / `run_mt5_worker.py` | demo positions only |
 
 ---
 
@@ -121,7 +119,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -e .
 # or: pip install -r requirements.txt
-copy .env.example .env   # optional FRED / MT5 demo keys — never commit .env
+copy .env.example .env   # optional FRED key — never commit .env
 ```
 
 Optional: set `FRED_API_KEY` in `.env` for FRED series.
@@ -147,11 +145,6 @@ python scripts/run_dashboard.py
 python scripts/run_live_replay.py
 pytest -q
 ```
-
-### 3.4 Optional MT5 demo bot
-
-Requires MetaTrader 5 terminal logged into a **demo** account and `.env` fields from `.env.example` (`MT5_LOGIN`, `MT5_PASSWORD`, `MT5_SERVER`, `MT5_SYMBOL`).  
-Open the dashboard → **MT5 Demo Bot** → **Start** (does not auto-start). Keep `MT5_ALLOW_REAL=0`.
 
 ---
 
@@ -211,7 +204,6 @@ Dataset documentation: [`data/README.md`](data/README.md).
 | [Yahoo Finance DXY](https://finance.yahoo.com/quote/DX-Y.NYB/) | Dollar index context |
 | [alternative.me Fear & Greed](https://api.alternative.me/fng/) | Market psychology |
 | [FRED](https://fred.stlouisfed.org/) | Optional CPI/PPI/NFP/UNRATE |
-| [MetaTrader 5](https://www.metatrader5.com/) | Optional demo execution bridge |
 
 Proposal document: `Final_BTC_Futures_Project_Proposal.docx`.
 
@@ -229,9 +221,9 @@ Semester_Project/
 ├── models/                   ← frozen models + multitf freezes
 ├── notebooks/                ← EDA / regime / model / backtest stubs
 ├── reports/                  ← methodology results & order audits
-├── scripts/                  ← download, train, optimize, dashboard, MT5
+├── scripts/                  ← download, train, optimize, dashboard
 ├── src/btc_futures/          ← library code
-└── tests/                    ← leakage, store, ICT, MT5 parity tests
+└── tests/                    ← leakage, store, ICT tests
 ```
 
 ---

@@ -17,7 +17,7 @@ venv/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Runtime logs / bot status (may contain account IDs)
+# Runtime logs
 logs/**
 !logs/.gitkeep
 
@@ -28,7 +28,6 @@ data/processed/*.db
 # Oversized / regenerable model binaries (meta JSON stays tracked)
 models/scalp_best_model.joblib
 models/random_forest_*.joblib
-models/mt5_rl_state.json
 
 # OS / IDE
 .DS_Store

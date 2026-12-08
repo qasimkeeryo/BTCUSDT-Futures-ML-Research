@@ -40,8 +40,6 @@ python scripts/download_context_data.py
    https://api.alternative.me/fng/
 5. **FRED (optional)** — CPI / PPI / NFP / UNRATE with a free API key  
    https://fred.stlouisfed.org/
-6. **MetaTrader 5 / Exness demo (optional)** — demo broker terminal for educational live wiring only  
-   https://www.metatrader5.com/
 
 ## License note
 

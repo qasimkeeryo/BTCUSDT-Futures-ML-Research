@@ -492,7 +492,7 @@ def prepare_replay(
     broker["leverage"] = float(max(1.0, lev))
     broker["fee_rate"] = float(fee_rate)
     broker["slippage"] = float(broker.get("slippage", 0.0))
-    # Match MT5 demo: no soft liquidation cap (real SL/trail can wipe margin)
+    # No soft liquidation cap; SL/trail handle exits
     broker["liquidate_on_margin"] = bool(LIVE_LIQUIDATE_ON_MARGIN)
     broker["compound"] = True
     broker_cfg = BrokerConfig(**{k: v for k, v in broker.items() if k in BrokerConfig.__dataclass_fields__})
