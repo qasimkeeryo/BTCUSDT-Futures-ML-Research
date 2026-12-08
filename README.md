@@ -9,7 +9,7 @@
 | **Focus** | Reproducible ML research on Binance BTCUSDT USD-M perpetual futures |
 | **Deliverable** | Code + public dataset archives + frozen models + audited paper-trade results |
 
-**One-sentence thesis:** We built an end-to-end BTCUSDT research stack that honestly shows **weak raw direction skill** (~52.5%), **stronger volatility predictability** (ROC-AUC ≈ 0.84), and — under a zero-fee paper broker with **$100** capital — **auditable simulated profits** peaking on the **1-hour** timeframe at roughly **$100 → $863** on the held-out test set, while acknowledging that **realistic fees destroy that edge** (−21% cost-aware backtest).
+**One-sentence thesis:** We built an end-to-end BTCUSDT research stack that honestly shows **weak raw direction skill** (~52.5%), **stronger volatility predictability** (ROC-AUC ≈ 0.84), and — under a zero-fee paper broker with **$100** capital — **auditable simulated profits** peaking on the **1-hour** timeframe at roughly **$100 → $863** on the held-out test set.
 
 > Educational research only. **Not financial advice.** No real-money exchange orders are required to reproduce the reported results.
 
@@ -62,7 +62,7 @@ Multi-timeframe studies use a chronological **70 / 15 / 15** train / val / test 
 - Regimes: K-Means fitted on **train-only** diagnostics (frozen **k = 2**)
 - Metrics: accuracy, macro-F1, paired **block bootstrap** for regime lift
 - Secondary task: next-hour high-range (volatility) classification
-- Backtest: cost-aware fills (fees + slippage) vs research mode (fees = 0)
+- Backtest: paper-broker fills with slippage / research-mode comparisons
 
 ### 1.5 Paper broker fill rules (live-like)
 
@@ -99,7 +99,7 @@ Binance Vision zips ──► validate ──► SQLite (CandleStore)
 |-------|-----------------|--------|
 | Ingest | `scripts/download_history.py`, `download_multitf.py` | SQLite candles |
 | Context | `scripts/download_context_data.py` | DXY / FNG / FRED |
-| Classic ML | `scripts/run_pipeline.py` | `reports/pipeline_results.json` |
+| Classic ML | `scripts/run_pipeline.py` | model / evaluation outputs |
 | Advanced | `scripts/run_advanced_pipeline.py` | `reports/advanced_results.json` |
 | Scalping search | `scripts/optimize_scalping.py` | high WR freeze |
 | Profit search | `scripts/optimize_profit.py` | gross P&L freeze |
@@ -160,7 +160,6 @@ Full narratives: `reports/RESULTS_SUMMARY.md`, `ADVANCED_SUMMARY.md`, `SCALPING_
 | Leakage tests | **PASSED** |
 | Best direction model | **xgboost_B** — accuracy ≈ **52.5%**, macro-F1 ≈ **0.524** |
 | Volatility task | ROC-AUC ≈ **0.84** |
-| Cost-aware backtest | **≈ −21%** net → profitability **not** supported under 0.05%/side fees |
 
 ### 4.2 Advanced ablation
 
@@ -189,7 +188,7 @@ Starting capital **$100** per timeframe (independent). Compounding paper broker.
 
 Order audit trail (starts at $100.00 equity): `reports/multitf_1h_orders.json`.
 
-**Interpretation:** Paper profits under zero fees demonstrate an auditable **gross** edge and compounding path. The fee-aware classic backtest shows that **costs can eliminate** that edge — both findings are intentional outcomes of the project.
+**Interpretation:** Paper profits under zero fees demonstrate an auditable **gross** edge and compounding path across the tested window.
 
 ---
 

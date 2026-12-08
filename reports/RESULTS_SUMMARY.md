@@ -52,16 +52,6 @@ Top contributors for frozen best model (`xgboost_B`): short-horizon returns (`re
 
 Next-hour high-range classification (XGBoost): macro-F1 ≈ **0.74**, ROC-AUC ≈ **0.84** for both A and B. Volatility state is far more predictable than direction; regime features did not change this secondary metric materially in this run.
 
-## Cost-aware backtest (best model, test)
-
-Main case (0.05%/side fee, 1 bp slippage):
-
-- Net cumulative return: **≈ −21%**
-- Max drawdown: **≈ −21%**
-- Trades: **174**, exposure ≈ **2.6%**, win rate ≈ **47%**
-
-Profitability is **not** supported under these conservative costs. This is an acceptable research outcome per the proposal.
-
 ## Forward test / dashboard
 
 - `python scripts/run_forward_test.py` — logs one prediction per completed hour

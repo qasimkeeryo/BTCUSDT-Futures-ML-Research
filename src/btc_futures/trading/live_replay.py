@@ -206,6 +206,9 @@ class ReplaySession:
             exit_reason=reason,
             bars_held=int(exit_idx - pos.entry_idx + 1),
             equity_after=float(self.equity),
+            tp_price=float(pos.tp) if pos.tp is not None else None,
+            sl_price=float(pos.sl) if pos.sl is not None else None,
+            trail_price=float(pos.trail) if pos.trail is not None else None,
         )
         self.closed.append(fill)
         self.position = None

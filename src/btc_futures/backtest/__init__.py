@@ -1,4 +1,4 @@
-"""Signal mapping and cost-aware historical simulation."""
+"""Signal mapping and historical simulation."""
 
 from .signals import probs_to_signals
 from .simulator import run_backtest

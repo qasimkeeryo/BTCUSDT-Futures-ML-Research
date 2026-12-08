@@ -65,7 +65,30 @@ def _fmt_trade_times(trades: list[dict]) -> pd.DataFrame:
     for col in ("entry_time", "exit_time", "signal_time"):
         if col in tdf.columns:
             tdf[col] = tdf[col].map(lambda x: format_pst(x) if pd.notna(x) else x)
+    # Normalize open-position keys (tp/sl/trail) onto closed-trade column names
+    if "tp_price" not in tdf.columns and "tp" in tdf.columns:
+        tdf["tp_price"] = tdf["tp"]
+    if "sl_price" not in tdf.columns and "sl" in tdf.columns:
+        tdf["sl_price"] = tdf["sl"]
+    if "trail_price" not in tdf.columns and "trail" in tdf.columns:
+        tdf["trail_price"] = tdf["trail"]
     return tdf
+
+
+def _fmt_level(value) -> str:
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return "—"
+    try:
+        return f"{float(value):,.2f}"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def _levels_caption(row: dict) -> str:
+    tp = row.get("tp_price", row.get("tp"))
+    sl = row.get("sl_price", row.get("sl"))
+    trail = row.get("trail_price", row.get("trail"))
+    return f"TP {_fmt_level(tp)} · SL {_fmt_level(sl)} · trail {_fmt_level(trail)}"
 
 
 def _render_monitor(store: CandleStore) -> None:
@@ -340,20 +363,23 @@ def _render_live_replay(store: CandleStore) -> None:
                 f"OPEN {frame.open_position['side']} @ {frame.open_position['entry_price']:.2f} · "
                 f"entry {format_pst(frame.open_position.get('entry_time', frame.open_time))} · "
                 f"notional ${frame.open_position['notional_usd']:.2f} · "
-                f"margin ${frame.open_position['margin_usd']:.2f}"
+                f"margin ${frame.open_position['margin_usd']:.2f} · "
+                f"{_levels_caption(frame.open_position)}"
             )
         if frame.opened_trades:
             for t in frame.opened_trades:
                 st.info(
                     f"OPENED #{t.get('order_id')} {t['side']} @ {t['entry_price']:.2f} · "
-                    f"{format_pst(t.get('entry_time'))}"
+                    f"{format_pst(t.get('entry_time'))} · {_levels_caption(t)}"
                 )
         if frame.new_trades:
             for t in frame.new_trades:
                 tone = st.success if t["net_pnl"] >= 0 else st.error
                 tone(
                     f"CLOSED #{t['order_id']} {t['side']} · PnL ${t['net_pnl']:+.2f} · "
-                    f"{t['exit_reason']} · {format_pst(t['exit_time'])} · equity ${t['equity_after']:.2f}"
+                    f"{t['exit_reason']} · exit {t['exit_price']:.2f} · "
+                    f"{_levels_caption(t)} · {format_pst(t['exit_time'])} · "
+                    f"equity ${t['equity_after']:.2f}"
                 )
 
     # ——— Broker-style live TradingView-like chart ———
@@ -393,6 +419,9 @@ def _render_live_replay(store: CandleStore) -> None:
                 "exit_time",
                 "entry_price",
                 "exit_price",
+                "tp_price",
+                "sl_price",
+                "trail_price",
                 "notional_usd",
                 "net_pnl",
                 "exit_reason",

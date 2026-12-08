@@ -105,6 +105,17 @@ def build_broker_chart(
             )
             entry_sym = "triangle-up" if side == "LONG" else "triangle-down"
             entry_color = "#00e676" if side == "LONG" else "#ff1744"
+            tp = t.get("tp_price", t.get("tp"))
+            sl = t.get("sl_price", t.get("sl"))
+            trail = t.get("trail_price", t.get("trail"))
+            levels = []
+            if tp is not None:
+                levels.append(f"TP {float(tp):,.2f}")
+            if sl is not None:
+                levels.append(f"SL {float(sl):,.2f}")
+            if trail is not None:
+                levels.append(f"trail {float(trail):,.2f}")
+            level_txt = ("<br>" + " · ".join(levels)) if levels else ""
             fig.add_trace(
                 go.Scatter(
                     x=[et],
@@ -112,7 +123,7 @@ def build_broker_chart(
                     mode="markers",
                     marker=dict(symbol=entry_sym, size=12, color=entry_color, line=dict(width=1, color="#fff")),
                     name=f"Entry {side}",
-                    text=f"ENTRY {side}<br>{format_pst(et)}<br>@ {ep:,.2f}",
+                    text=f"ENTRY {side}<br>{format_pst(et)}<br>@ {ep:,.2f}{level_txt}",
                     hoverinfo="text",
                     showlegend=False,
                 ),
@@ -128,7 +139,7 @@ def build_broker_chart(
                     name="Exit",
                     text=(
                         f"EXIT {side}<br>{format_pst(xt)}<br>@ {xp:,.2f}"
-                        f"<br>PnL ${pnl:+.2f}<br>{t.get('exit_reason', '')}"
+                        f"<br>PnL ${pnl:+.2f}<br>{t.get('exit_reason', '')}{level_txt}"
                     ),
                     hoverinfo="text",
                     showlegend=False,
@@ -151,13 +162,24 @@ def build_broker_chart(
             side = str(m.get("side", ""))
             entry_sym = "triangle-up" if side == "LONG" else "triangle-down"
             entry_color = "#00e676" if side == "LONG" else "#ff1744"
+            tp = m.get("tp_price", m.get("tp"))
+            sl = m.get("sl_price", m.get("sl"))
+            trail = m.get("trail_price", m.get("trail"))
+            levels = []
+            if tp is not None:
+                levels.append(f"TP {float(tp):,.2f}")
+            if sl is not None:
+                levels.append(f"SL {float(sl):,.2f}")
+            if trail is not None:
+                levels.append(f"trail {float(trail):,.2f}")
+            level_txt = ("<br>" + " · ".join(levels)) if levels else ""
             fig.add_trace(
                 go.Scatter(
                     x=[et],
                     y=[ep],
                     mode="markers",
                     marker=dict(symbol=entry_sym, size=13, color=entry_color, line=dict(width=1, color="#fff")),
-                    text=f"OPEN {side}<br>{format_pst(et)}<br>@ {ep:,.2f}",
+                    text=f"OPEN {side}<br>{format_pst(et)}<br>@ {ep:,.2f}{level_txt}",
                     hoverinfo="text",
                     showlegend=False,
                 ),
@@ -174,6 +196,16 @@ def build_broker_chart(
             ep = float(open_position["entry_price"])
             now_t = to_pst(df["open_time"].iloc[-1])
             side = str(open_position.get("side", ""))
+            tp = open_position.get("tp_price", open_position.get("tp"))
+            sl = open_position.get("sl_price", open_position.get("sl"))
+            trail = open_position.get("trail_price", open_position.get("trail"))
+            open_levels = f"OPEN {side} @ {ep:,.2f}"
+            if tp is not None:
+                open_levels += f"<br>TP {float(tp):,.2f}"
+            if sl is not None:
+                open_levels += f"<br>SL {float(sl):,.2f}"
+            if trail is not None:
+                open_levels += f"<br>trail {float(trail):,.2f}"
             fig.add_trace(
                 go.Scatter(
                     x=[et, now_t],
@@ -183,7 +215,7 @@ def build_broker_chart(
                     marker=dict(size=6, color="#ffca28"),
                     name=f"Open {side}",
                     text=[
-                        f"OPEN {side} @ {ep:,.2f}",
+                        open_levels,
                         f"Mark {float(current_close):,.2f}",
                     ],
                     hoverinfo="text",
@@ -192,18 +224,20 @@ def build_broker_chart(
                 col=1,
             )
             # TP / SL guide lines
-            if open_position.get("tp") is not None:
+            tp_line = open_position.get("tp", open_position.get("tp_price"))
+            sl_line = open_position.get("sl", open_position.get("sl_price"))
+            if tp_line is not None:
                 fig.add_hline(
-                    y=float(open_position["tp"]),
+                    y=float(tp_line),
                     line=dict(color="#26a69a", width=1, dash="dot"),
                     row=1,
                     col=1,
                     annotation_text="TP",
                     annotation_position="right",
                 )
-            if open_position.get("sl") is not None:
+            if sl_line is not None:
                 fig.add_hline(
-                    y=float(open_position["sl"]),
+                    y=float(sl_line),
                     line=dict(color="#ef5350", width=1, dash="dot"),
                     row=1,
                     col=1,

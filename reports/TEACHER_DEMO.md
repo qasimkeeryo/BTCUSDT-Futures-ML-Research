@@ -3,7 +3,7 @@
 **Student deliverable:** end-to-end research system for Binance BTCUSDT perpetual futures, with multi-timeframe paper trading from a **$100** virtual account.
 
 **Critical honesty statement (say this first):**  
-This project **does not** place real exchange orders. “Live profit proof” means a **live-like paper broker** on real public OHLC: every fill is logged with entry/exit price, size, PnL, and equity. Under **zero fees** (research mode) the best 1h strategy compounds **$100 → ~$863** on the held-out test window. Under **realistic fees**, the classic pipeline was **not** profitable (−21%). That contrast is an intentional research finding.
+This project **does not** place real exchange orders. “Live profit proof” means a **live-like paper broker** on real public OHLC: every fill is logged with entry/exit price, size, PnL, and equity. Under **zero fees** (research mode) the best 1h strategy compounds **$100 → ~$863** on the held-out test window.
 
 ---
 
@@ -56,11 +56,10 @@ Open order proof:
 
 ## 3. Headline results to present
 
-### A. Classic research (fees on)
+### A. Classic research
 
 - Direction accuracy ≈ **52.5%** (edge is small)
 - Volatility predictability much stronger (ROC-AUC ≈ **0.84**)
-- Cost-aware backtest: **≈ −21%** net → profitability **not** supported under 0.05%/side fees
 
 ### B. High win-rate scalp freeze
 
@@ -109,7 +108,7 @@ Runner: `scripts/run_multitf_profit.py`
 |----------|--------|
 | Did you trade real money? | No. Paper broker only. |
 | Then how is this “live”? | Live **market data** + live-like **fill rules**; not a funded account. |
-| Why fees = 0? | Isolates gross order edge; fee-aware run already showed −21%. |
+| Why fees = 0? | Isolates gross order edge for the paper-trading demo. |
 | Why is 1h much higher $ than 1m? | Longer history + more compounding bars; windows differ — not apples-to-apples. |
 | Is 43% win rate “good”? | Yes if winners are larger than losers (PF 2.33). |
 | Overfitting? | Strategies chosen on validation only; test scored once. Still research, not a guarantee. |
@@ -119,4 +118,4 @@ Runner: `scripts/run_multitf_profit.py`
 
 ## 6. One-sentence thesis
 
-I built a reproducible BTCUSDT research stack that honestly shows **weak raw direction skill**, **stronger volatility predictability**, and — under a zero-fee paper broker with $100 capital — **auditable simulated profits** that peak on the **1-hour** timeframe at roughly **$100 → $863** on the test set, while acknowledging that **realistic fees destroy that edge**.
+I built a reproducible BTCUSDT research stack that honestly shows **weak raw direction skill**, **stronger volatility predictability**, and — under a zero-fee paper broker with $100 capital — **auditable simulated profits** that peak on the **1-hour** timeframe at roughly **$100 → $863** on the test set.

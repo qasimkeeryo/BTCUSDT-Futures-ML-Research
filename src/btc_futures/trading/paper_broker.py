@@ -35,6 +35,9 @@ class OrderFill:
     exit_reason: str
     bars_held: int
     equity_after: float
+    tp_price: float | None = None
+    sl_price: float | None = None
+    trail_price: float | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -209,6 +212,9 @@ class PaperBroker:
                     exit_reason=exit_reason,
                     bars_held=int(held),
                     equity_after=float(equity),
+                    tp_price=float(tp) if tp is not None else None,
+                    sl_price=float(sl) if sl is not None else None,
+                    trail_price=float(trail) if trail is not None else None,
                 )
             )
             self._oid += 1
